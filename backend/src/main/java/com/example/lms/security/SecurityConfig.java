@@ -96,6 +96,7 @@ public class SecurityConfig {
               auth.requestMatchers(
                       "/login.html",
                       "/register.html",
+                      "/librarian-setup.html",
                       "/styles.css",
                       "/css/**",
                       "/js/**",
@@ -105,13 +106,16 @@ public class SecurityConfig {
                       "/api/auth/login",
                       "/api/auth/csrf",
                       "/api/auth/register",
+                      "/api/librarian-invitations/accept",
                       "/api/config")
                   .permitAll();
               if (swaggerEnabled) {
                 auth.requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**")
                     .permitAll();
               }
-              auth.requestMatchers("/api/auth/logout", "/api/auth/me", "/api/profile")
+              auth.requestMatchers("/api/librarian-invitations")
+                  .hasRole("ADMIN")
+                  .requestMatchers("/api/auth/logout", "/api/auth/me", "/api/profile")
                   .authenticated()
                   .requestMatchers("/api/student/**")
                   .hasAnyRole("ADMIN", "LIBRARIAN", "STUDENT")

@@ -16,6 +16,9 @@ public class LibrarianProfile extends AuditableEntity {
   @Column(nullable = false, length = 100)
   private String name;
 
+  @Column(length = 100)
+  private String email;
+
   @Column(nullable = false)
   private int age;
 
@@ -40,6 +43,14 @@ public class LibrarianProfile extends AuditableEntity {
 
   public void setName(String v) {
     name = v;
+  }
+
+  public String getEmail() {
+    return email;
+  }
+
+  public void setEmail(String v) {
+    email = v;
   }
 
   public int getAge() {

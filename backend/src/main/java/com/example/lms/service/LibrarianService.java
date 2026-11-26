@@ -134,10 +134,11 @@ public class LibrarianService {
     p.setName(r.name().trim());
     p.setAge(r.age());
     p.setPhone(StringUtils.blankToNull(r.phone()));
+    p.setEmail(r.email() != null ? r.email().trim() : null);
   }
 
   private void apply(LibrarianProfile p, LibrarianUpdateRequest r) {
-    apply(p, new LibrarianRequest(r.username(), null, r.name(), r.age(), r.phone()));
+    apply(p, new LibrarianRequest(r.username(), null, r.name(), r.age(), r.phone(), r.email()));
   }
 
   private LibrarianResponse response(LibrarianProfile p) {
@@ -149,6 +150,7 @@ public class LibrarianService {
         p.getName(),
         p.getAge(),
         p.getPhone(),
-        a.getRole().name());
+        a.getRole().name(),
+        p.getEmail());
   }
 }
