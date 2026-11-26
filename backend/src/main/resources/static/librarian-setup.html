@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff setup — Libris</title><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body class="au-body">
+  <div class="au-auth">
+    <aside class="au-auth-aside">
+      <a class="au-brand" href="/login.html">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="28" height="28" rx="8" fill="currentColor" opacity=".12"/><path d="M7 20V9a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v11" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><path d="M5 20h18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><path d="M11 12h6M11 15h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Libris
+      </a>
+      <blockquote class="au-quote">
+        <p>"The only thing that you absolutely have to know, is the location of the library."</p>
+        <cite>— Albert Einstein</cite>
+      </blockquote>
+    </aside>
+    <div class="au-card">
+      <div id="setupForm">
+        <header class="au-card-head">
+          <h1 class="au-title serif">Set your password</h1>
+          <p class="au-sub">You were invited to join Libris as a librarian. Choose a secure password to activate your account.</p>
+        </header>
+        <div id="setupAlert" role="alert" aria-live="polite" hidden></div>
+        <form id="setupFormEl" novalidate autocomplete="off">
+          <div class="au-field">
+            <label for="setupPassword" class="au-label">Password</label>
+            <input id="setupPassword" name="password" type="password" class="au-input" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8" maxlength="100">
+            <span class="field-error" id="setupPasswordError" aria-live="polite"></span>
+          </div>
+          <div class="au-field">
+            <label for="setupConfirm" class="au-label">Confirm password</label>
+            <input id="setupConfirm" name="confirm" type="password" class="au-input" autocomplete="new-password" placeholder="Repeat your password" required>
+            <span class="field-error" id="setupConfirmError" aria-live="polite"></span>
+          </div>
+          <button class="au-submit" type="submit" id="setupSubmit">Activate account</button>
+        </form>
+      </div>
+      <div id="setupSuccess" hidden>
+        <header class="au-card-head">
+          <h1 class="au-title serif">Account activated</h1>
+          <p class="au-sub">Your Libris account is ready. Sign in with your username and new password.</p>
+        </header>
+        <a class="au-submit" href="/login.html">Go to sign in</a>
+      </div>
+      <div id="setupInvalid" hidden>
+        <header class="au-card-head">
+          <h1 class="au-title serif">Link expired or invalid</h1>
+          <p class="au-sub">This invitation link has already been used or has expired. Contact your administrator to request a new invitation.</p>
+        </header>
+        <a class="au-submit" href="/login.html">Back to sign in</a>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/js/librarian-setup.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My loans — Libris</title><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a><nav class="rail" id="rail"></nav>
+  <main class="canvas" id="main-content"><div class="shell-page"><div id="topbar-root"></div>
+    <header class="page-head"><p class="eyebrow">Your account</p><h1 class="serif">My loans</h1><p class="page-sub">Review items you have checked out and your returned-loan history.</p></header>
+    <div class="filter-row loan-filters" role="group" aria-label="Filter loans">
+      <button class="filter-chip chip-active" type="button" data-status="" aria-pressed="true">All loans</button>
+      <button class="filter-chip" type="button" data-status="BORROWED" aria-pressed="false">Active</button>
+      <button class="filter-chip" type="button" data-status="RETURNED" aria-pressed="false">Returned</button>
+    </div>
+    <p id="loansStatus" class="sr-only" aria-live="polite"></p>
+    <section class="card table-card" id="loansSurface" aria-label="Loan records">
+      <div id="loansContent" aria-live="polite"><div class="skeleton-list" aria-hidden="true"><div class="skeleton-row"><span class="skeleton-block skeleton-avatar"></span><span class="skeleton-lines"><i></i><i></i></span><span class="skeleton-block skeleton-pill"></span></div><div class="skeleton-row"><span class="skeleton-block skeleton-avatar"></span><span class="skeleton-lines"><i></i><i></i></span><span class="skeleton-block skeleton-pill"></span></div></div></div>
+      <div class="table-foot" id="loansFooter" hidden><span class="muted" id="loansPageInfo"></span><div id="loansPager"></div></div>
+    </section>
+  </div></main>
+  <div id="palette-root"></div><script type="module" src="/js/app-init.js"></script><script type="module" src="/js/my-loans.js"></script>
+</body>
+</html>

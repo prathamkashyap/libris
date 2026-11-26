@@ -6,6 +6,7 @@ import { esc } from "/js/utils/esc.js";
 import { toast } from "/js/utils/toast.js";
 import { confirmDialog } from "/js/utils/confirm.js";
 import { openModal } from "/components/modal.js";
+import { emptyState, skeletonRows } from "/js/utils/states.js";
 
 let currentBook = null;
 let historyAvailable = false;
@@ -21,7 +22,9 @@ function canManage() {
 
 function renderState(type, message, action) {
   const container = document.getElementById("bookDetailContainer");
-  container.innerHTML = `<div class="${type}-state"><p>${esc(message)}</p>${action ? `<a class="btn-ghost sm" href="${action.href}">${esc(action.label)}</a>` : ""}</div>`;
+  container.innerHTML = type === "loading"
+    ? skeletonRows(6)
+    : `<div class="${type}-state"><h2>Book details unavailable</h2><p>${esc(message)}</p>${action ? `<a class="btn-ghost sm" href="${action.href}">${esc(action.label)}</a>` : ""}</div>`;
 }
 
 async function loadBook() {
@@ -53,7 +56,7 @@ function renderBook(borrows) {
     <div class="bento">
       <section class="card span-4 book-summary"><div class="cov cov-${(book.id % 7) + 1} cover-xl" aria-hidden="true"></div><span class="badge ${book.available ? "badge-avail" : "badge-out"}">${availability}</span><p class="muted">${book.available ? "This title can be issued from Circulation." : "This title is currently assigned to a borrower."}</p></section>
       <section class="card span-8"><div class="card-head"><div><h3>Catalog metadata</h3><p class="muted">The fields maintained for this title.</p></div></div><div class="meta-grid"><div><span class="meta-k">Category</span><span class="meta-v">${esc(book.category || "General")}</span></div><div><span class="meta-k">ISBN</span><span class="meta-v mono">${esc(book.isbn || "—")}</span></div><div><span class="meta-k">Published</span><span class="meta-v">${esc(book.publishedDate || "—")}</span></div><div><span class="meta-k">Availability</span><span class="meta-v">${availability}</span></div></div></section>
-      <section class="card span-12"><div class="card-head"><div><h3>Borrow history</h3><p class="muted">${historyAvailable ? "Records for this catalog item." : "Borrow records are available to library staff."}</p></div></div>${historyAvailable ? renderHistory(borrows) : '<div class="empty-state"><p>Borrow history is not available for this account.</p></div>'}</section>
+      <section class="card span-12"><div class="card-head"><div><h3>Borrow history</h3><p class="muted">${historyAvailable ? "Records for this catalog item." : "Borrow records are available to library staff."}</p></div></div>${historyAvailable ? renderHistory(borrows) : emptyState({ icon: "lock", title: "History restricted", body: "Borrow history is available to library staff." })}</section>
     </div>`;
   if (manager) {
     document.getElementById("editBookBtn").addEventListener("click", () => openModal("book", async values => {
@@ -67,7 +70,7 @@ function renderBook(borrows) {
 }
 
 function renderHistory(borrows) {
-  if (!borrows.length) return '<div class="empty-state"><p>No borrow records exist for this title.</p></div>';
+  if (!borrows.length) return emptyState({ icon: "circulation", title: "No borrowing history", body: "Issues and returns for this title will appear here." });
   return `<div class="timeline">${borrows.map(record => `<div class="tl-row"><span class="tl-dot ${record.status === "RETURNED" ? "dot-in" : "dot-out"}"></span><div class="tl-body"><a href="/student-profile.html?id=${record.studentId}">${esc(record.borrowerName)}</a><small>${esc(record.borrowDate)}${record.returnDate ? ` — ${esc(record.returnDate)}` : " — current loan"}</small></div><span class="badge ${record.status === "RETURNED" ? "badge-return" : "badge-out"}">${esc(record.status === "RETURNED" ? "Returned" : "Borrowed")}</span></div>`).join("")}</div>`;
 }
 

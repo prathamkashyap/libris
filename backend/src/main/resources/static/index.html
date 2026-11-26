@@ -31,12 +31,15 @@
             <a class="btn-ghost" href="/books.html">Manage books</a>
             <a class="btn-primary" href="/borrow.html">Issue an item</a>
           </div>
+          <div class="page-actions" data-role-hide="ADMIN,LIBRARIAN">
+            <a class="btn-primary" href="/my-loans.html">View my loans</a>
+          </div>
         </div>
       </header>
 
       <div class="dashboard-notice">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7h.01"/></svg>
-        <span>Live collection and circulation data. Figures update when you refresh this page.</span>
+        <span>Live collection and circulation data is shown below. Figures update whenever you refresh this page.</span>
       </div>
 
       <section class="stat-grid" aria-label="Library summary">
@@ -64,6 +67,7 @@
             <a class="quick" href="/students.html" data-role-hide="STUDENT"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>Manage students</a>
             <a class="quick" href="/analytics.html" data-role-hide="STUDENT"><svg viewBox="0 0 24 24"><path d="M4 20V10M11 20V4M18 20v-7"/></svg>Review analytics</a>
             <a class="quick" href="/reports.html" data-role-hide="STUDENT"><svg viewBox="0 0 24 24"><path d="M7 3h8l5 5v13H7z"/><path d="M15 3v5h5"/></svg>Export a report</a>
+            <a class="quick" href="/audit.html" data-role-hide="STUDENT"><svg viewBox="0 0 24 24"><path d="M7 3h10v18H7zM10 8h4M10 12h4M10 16h4"/><path d="M4 6v14"/></svg>Review audit log</a>
           </div>
         </article>
       </section>

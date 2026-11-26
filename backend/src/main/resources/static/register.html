@@ -2,17 +2,37 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Libris — Library Management Workspace</title><link rel="icon" type="image/svg+xml" href="/assets/brand/libris-mark.svg" sizes="any"><link rel="icon" type="image/png" href="/assets/brand/libris-mark.png" sizes="512x512">
+  <title>Create account — Libris</title><link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <script>(function(){var t=localStorage.getItem('theme');if(t==='verdigris')document.documentElement.setAttribute('data-theme','verdigris')})();</script>
-  <style>html{visibility:hidden;opacity:0;}</style>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css">
-  <script>document.documentElement.style.visibility='visible';document.documentElement.style.opacity='1';</script>
 </head>
-<body>
-  <script>
-    // Redirect to landing page with register modal open
-    window.location.href = '/login.html#register';
-  </script>
+<body class="au-body">
+  <div id="topbar-theme" class="au-auth-topbar"></div>
+  <main class="au-auth">
+    <aside class="au-auth-aside" aria-label="About Libris">
+      <a class="au-mark" href="/" aria-label="Libris home"><span class="au-mark-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h7a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z"/><path d="M15 7h4v13h-4M8 9h4M8 12h4"/></svg></span><span class="au-mark-name">Libris</span></a>
+      <div class="au-aside-body"><p class="au-kicker">Student access</p><h2>Stay close to what you’ve <em>borrowed.</em></h2><p>Create a student account to track due dates, browse the collection, and keep your library record close at hand.</p><div class="au-proof" aria-label="Libris student account benefits"><div><b>Live</b><span>availability</span></div><div><b>1</b><span>personal record</span></div><div><b>0</b><span>paper forms</span></div></div></div>
+      <p class="au-aside-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>Your information stays with the library's secure account system</p>
+    </aside>
+    <section class="au-auth-panel" aria-label="Create student account">
+      <div class="au-card au-card-wide registration-card">
+        <div class="au-card-head"><p class="au-kicker">New student account</p><h1>Create your account</h1><p>Registration takes less than a minute.</p></div>
+        <p id="alert" class="form-error" role="alert" hidden></p>
+        <form id="registerForm" novalidate>
+          <div class="au-grid-2">
+            <label class="au-field span-all" for="name">Full name<input type="text" id="name" required maxlength="100" autocomplete="name" placeholder="Jane Doe" aria-describedby="name-error"><span class="au-field-error" id="name-error" data-field-error="name"></span></label>
+            <label class="au-field span-all" for="email">Email address<input type="email" id="email" required maxlength="100" autocomplete="email" placeholder="jane@example.com" aria-describedby="email-error"><span class="au-field-error" id="email-error" data-field-error="email"></span></label>
+            <label class="au-field" for="phone">Phone number<input type="tel" id="phone" required maxlength="20" autocomplete="tel" placeholder="555 123 4567" aria-describedby="phone-error"><span class="au-field-error" id="phone-error" data-field-error="phone"></span></label>
+            <label class="au-field" for="username">Username<input type="text" id="username" required minlength="3" maxlength="50" autocomplete="username" placeholder="janedoe" aria-describedby="username-error"><span class="au-field-error" id="username-error" data-field-error="username"></span></label>
+            <label class="au-field span-all" for="password">Password<input type="password" id="password" required minlength="8" maxlength="100" autocomplete="new-password" placeholder="At least 8 characters" aria-describedby="password-error"><span class="au-field-error" id="password-error" data-field-error="password"></span></label>
+          </div>
+          <button type="submit" class="au-btn au-btn-primary au-btn-block au-btn-lg">Create student account</button>
+        </form>
+        <p class="au-foot-note">Already have an account? <a href="/login.html">Sign in</a></p>
+      </div>
+    </section>
+  </main>
+  <link rel="stylesheet" href="/css/auth.css"><script type="module" src="/js/register.js"></script>
 </body>
 </html>

@@ -7,6 +7,7 @@ import { confirmDialog } from "/js/utils/confirm.js";
 import { renderPagination, renderPageInfo } from "/js/utils/pagination.js";
 import { openModal } from "/components/modal.js";
 import { avatarMarkup } from "/js/utils/avatar.js";
+import { emptyState, searchEmptyState, skeletonRows, setSurfaceState } from "/js/utils/states.js";
 let state = { page: 0, size: 12, search: "", totalPages: 0, totalElements: 0, students: [], loading: false };
 
 const gridEl = document.querySelector(".people-grid");
@@ -21,7 +22,7 @@ function canManage() {
 
 function showStaffOnly() {
   document.querySelector(".toolbar")?.setAttribute("hidden", "");
-  if (gridEl) gridEl.innerHTML = '<div class="empty-state"><p>Student account management is available to library staff.</p><a class="btn-ghost sm" href="/index.html">Open student dashboard</a></div>';
+  if (gridEl) gridEl.innerHTML = `<tr><td colspan="5">${emptyState({ icon: "lock", title: "Staff access required", body: "Student account management is available to library staff.", secondaryLabel: "Open dashboard", secondaryHref: "/index.html" })}</td></tr>`;
 }
 
 function setupFooter() {
@@ -36,32 +37,25 @@ function setupFooter() {
 
 function showLoading() {
   if (!gridEl) return;
-  gridEl.innerHTML = '<tr><td colspan="6"><div class="loading-state">Loading students…</div></td></tr>';
+  setSurfaceState(gridEl, "loading");
+  gridEl.innerHTML = `<tr><td colspan="5" class="table-state">${skeletonRows(6)}</td></tr>`;
 }
 
 function showEmpty() {
   if (!gridEl) return;
-  const message = state.search ? "No students match your search." : "No students yet";
-  const description = state.search ? "Try adjusting your search terms." : "Add students to start managing your library community.";
-  gridEl.innerHTML = `
-    <tr><td colspan="6">
-      <div class="empty-state">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-        <h3>${message}</h3>
-        <p>${description}</p>
-        ${!state.search && canManage() ? '<button class="btn-primary" id="emptyAddStudent">Add student</button>' : ''}
-      </div>
-    </td></tr>
-  `;
-  const emptyAddBtn = document.getElementById('emptyAddStudent');
-  if (emptyAddBtn) {
-    emptyAddBtn.addEventListener('click', () => openStudentModal(null));
-  }
+  const markup = state.search
+    ? searchEmptyState(state.search, "students")
+    : emptyState({ icon: "people", title: "No students yet", body: "Student accounts will appear here once they are registered.", actionLabel: canManage() ? "Add student" : "", action: "add-student" });
+  setSurfaceState(gridEl, "empty");
+  gridEl.innerHTML = `<tr><td colspan="5">${markup}</td></tr>`;
+  gridEl.querySelector('[data-empty-action="add-student"]')?.addEventListener("click", () => openStudentModal(null));
+  gridEl.querySelector('[data-empty-action="clear-search"]')?.addEventListener("click", clearSearch);
 }
 
 function showError(msg) {
   if (!gridEl) return;
-  gridEl.innerHTML = `<tr><td colspan="6"><div class="error-state"><p>${esc(msg)}</p><button class="btn-ghost sm" type="button" data-retry>Try again</button></div></td></tr>`;
+  setSurfaceState(gridEl, "error");
+  gridEl.innerHTML = `<tr><td colspan="5"><div class="error-state"><h2>Students unavailable</h2><p>${esc(msg)}</p><button class="btn-ghost sm" type="button" data-retry>Try again</button></div></td></tr>`;
   gridEl.querySelector("[data-retry]")?.addEventListener("click", loadStudents);
 }
 
@@ -74,6 +68,7 @@ async function loadStudents() {
     state.students = data.content || [];
     state.totalPages = data.totalPages || 0;
     state.totalElements = data.totalElements || 0;
+    setSurfaceState(gridEl, state.students.length ? "ready" : "empty");
     if (state.students.length === 0) { showEmpty(); }
     else { renderGrid(); }
     if (pageInfoEl) renderPageInfo(pageInfoEl, data.number, data.size, data.totalElements);
@@ -85,41 +80,34 @@ async function loadStudents() {
   }
 }
 
+function clearSearch() {
+  state.search = "";
+  state.page = 0;
+  if (searchInput) { searchInput.value = ""; searchInput.focus(); }
+  loadStudents();
+}
+
 function renderGrid() {
   if (!gridEl) return;
   gridEl.innerHTML = state.students.map(s => `
-    <tr class="person-row" data-id="${s.id}" tabindex="0" role="button">
-      <td data-label="Student">
-        <div class="person-cell">
-          ${avatarMarkup(s.name)}
-          <div>
-            <div class="person-name">${esc(s.name)}</div>
-            <small class="muted">${esc(s.email || "No email on file")}</small>
-          </div>
-        </div>
-      </td>
-      <td data-label="Username">${esc(s.username || "")}</td>
-      <td data-label="Email">${esc(s.email || "—")}</td>
+    <tr class="student-row" data-id="${s.id}" tabindex="0">
+      <td data-label="Student"><div class="entity-cell">${avatarMarkup(s.name, "entity-avatar")}<span><a href="student-profile.html?id=${s.id}"><b>${esc(s.name)}</b></a><small>${esc(s.email || "No email on file")}</small></span></div></td>
+      <td data-label="Username" class="mono">${esc(s.username || "—")}</td>
       <td data-label="Phone">${esc(s.phone || "—")}</td>
       <td data-label="Role"><span class="badge badge-muted">${esc(s.role || "Student")}</span></td>
-      <td data-label="Actions">
-        ${canManage() ? `<div class="row-actions">
-          <button class="btn-ghost sm edit-student" data-id="${s.id}" type="button">Edit</button>
-          <button class="btn-ghost sm delete-student" data-id="${s.id}" type="button">Delete</button>
-        </div>` : `<button class="btn-ghost sm view-student" data-id="${s.id}" type="button">View</button>`}
-      </td>
+      <td class="row-actions">${canManage() ? `<button class="btn-ghost sm edit-student" data-id="${s.id}" type="button">Edit</button><button class="btn-ghost sm delete-student" data-id="${s.id}" type="button">Delete</button>` : ""}</td>
     </tr>
   `).join("");
 
-  gridEl.querySelectorAll(".person-row").forEach(row => row.addEventListener("click", e => {
-    if (e.target.closest("button")) return;
-    const id = row.dataset.id;
+  gridEl.querySelectorAll(".student-row").forEach(card => card.addEventListener("click", e => {
+    if (e.target.closest("button, a")) return;
+    const id = card.dataset.id;
     if (id) window.location.href = `student-profile.html?id=${id}`;
   }));
-  gridEl.querySelectorAll(".person-row").forEach(row => row.addEventListener("keydown", event => {
+  gridEl.querySelectorAll(".student-row").forEach(card => card.addEventListener("keydown", event => {
     if ((event.key === "Enter" || event.key === " ") && !event.target.closest("button")) {
       event.preventDefault();
-      row.click();
+      card.click();
     }
   }));
   gridEl.querySelectorAll(".edit-student").forEach(btn => btn.addEventListener("click", () => {
@@ -128,10 +116,6 @@ function renderGrid() {
   }));
   gridEl.querySelectorAll(".delete-student").forEach(btn => btn.addEventListener("click", () => {
     deleteStudent(parseInt(btn.dataset.id));
-  }));
-  gridEl.querySelectorAll(".view-student").forEach(btn => btn.addEventListener("click", () => {
-    const id = btn.dataset.id;
-    if (id) window.location.href = `student-profile.html?id=${id}`;
   }));
 }
 
