@@ -77,8 +77,17 @@ export function openModal(kind, onSubmit, prefill = null) {
     if (event.target === event.currentTarget) close();
   });
 
-  // Escape key closes
-  escHandler = (e) => { if (e.key === 'Escape') close(); };
+  // Escape closes; Tab remains inside the dialog.
+  escHandler = (e) => {
+    if (e.key === 'Escape') close();
+    if (e.key !== 'Tab') return;
+    const focusable = [...root.querySelectorAll('button, input, textarea, select, a[href]')].filter(element => !element.disabled && !element.hidden);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  };
   document.addEventListener('keydown', escHandler);
 
   root.querySelector("form").addEventListener("submit", event => {

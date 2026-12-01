@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit log — Libris</title><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a><nav class="rail" id="rail"></nav>
+  <main class="canvas" id="main-content"><div class="shell-page"><div id="topbar-root"></div>
+    <header class="page-head"><p class="eyebrow">Governance</p><h1 class="serif">Audit log</h1><p class="page-sub">Review recorded account, catalogue, and circulation actions.</p></header>
+    <form class="audit-filters" id="auditFilters" aria-label="Filter audit log">
+      <label class="field"><span>Action</span><select name="action"><option value="">All actions</option><option>CREATE</option><option>UPDATE</option><option>DELETE</option><option>LOGIN</option><option>FAILED_LOGIN</option><option>LOGOUT</option><option>BORROW</option><option>RETURN</option></select></label>
+      <label class="field"><span>Record type</span><select name="entityType"><option value="">All record types</option><option>BOOK</option><option>STUDENT</option><option>LIBRARIAN</option><option>MAGAZINE</option><option>NEWSPAPER</option><option>BORROW_RECORD</option><option>ACCOUNT</option><option>PROFILE</option></select></label>
+      <label class="field"><span>Account name</span><input name="actorUsername" type="search" autocomplete="off" placeholder="Filter by username"></label>
+      <label class="field"><span>From</span><input name="from" type="date"></label>
+      <label class="field"><span>To</span><input name="to" type="date"></label>
+      <div class="audit-filter-actions"><button class="btn-primary" type="submit">Apply filters</button><button class="btn-ghost" id="clearAuditFilters" type="button">Clear</button></div>
+    </form>
+    <p id="auditStatus" class="sr-only" aria-live="polite"></p>
+    <section class="card table-card" id="auditSurface" aria-label="Audit records">
+      <div class="table-scroll" id="auditContent" aria-live="polite"><div class="skeleton-list" aria-hidden="true"><div class="skeleton-row"><span class="skeleton-block skeleton-avatar"></span><span class="skeleton-lines"><i></i><i></i></span><span class="skeleton-block skeleton-pill"></span></div><div class="skeleton-row"><span class="skeleton-block skeleton-avatar"></span><span class="skeleton-lines"><i></i><i></i></span><span class="skeleton-block skeleton-pill"></span></div></div></div>
+      <div class="table-foot" id="auditFooter" hidden><span class="muted" id="auditPageInfo"></span><div id="auditPager"></div></div>
+    </section>
+  </div></main>
+  <div id="palette-root"></div><script type="module" src="/js/app-init.js"></script><script type="module" src="/js/audit.js"></script>
+</body>
+</html>

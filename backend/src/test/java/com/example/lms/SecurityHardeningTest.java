@@ -26,10 +26,15 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.security.core.session.SessionRegistryImpl;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.*;
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@TestPropertySource(
+    properties = {
+      "spring.datasource.url=jdbc:h2:mem:security-hardening-test;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE"
+    })
 class SecurityHardeningTest {
   @Autowired MockMvc mvc;
   @Autowired ObjectMapper json;

@@ -7,6 +7,7 @@ import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.*;
+import org.springframework.mail.MailException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 
@@ -77,6 +78,26 @@ public class GlobalExceptionHandler {
       org.springframework.web.HttpRequestMethodNotSupportedException e, HttpServletRequest r) {
     log.warn("Method not allowed: uri={}, method={}", r.getRequestURI(), e.getMethod());
     return error(405, "METHOD_NOT_ALLOWED", e.getMessage(), r, List.of());
+  }
+
+  @ExceptionHandler(MailNotConfiguredException.class)
+  @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
+  ApiErrorResponse mailNotConfigured(MailNotConfiguredException e, HttpServletRequest r) {
+    log.warn("Mail not configured: uri={}, message={}", r.getRequestURI(), e.getMessage());
+    return error(503, "INVITATION_EMAIL_NOT_CONFIGURED", e.getMessage(), r, List.of());
+  }
+
+  @ExceptionHandler(MailException.class)
+  @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
+  ApiErrorResponse mailFailed(MailException e, HttpServletRequest r) {
+    log.warn("Mail delivery failed: uri={}", r.getRequestURI(), e);
+    return error(
+        503,
+        "INVITATION_EMAIL_FAILED",
+        "The invitation email could not be sent. Check the configured email provider and sender"
+            + " settings, then try again.",
+        r,
+        List.of());
   }
 
   @ExceptionHandler(Exception.class)
